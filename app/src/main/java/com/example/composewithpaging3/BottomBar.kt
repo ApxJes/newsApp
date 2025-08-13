@@ -21,8 +21,8 @@ fun BottomBar(navController: NavController) {
 
         items.forEach { screen ->
             NavigationBarItem(
-                icon = { Icon(screen.icon, contentDescription = screen.title) },
-                label = { Text(text = screen.title) },
+                icon = { screen.icon?.let { Icon(it, contentDescription = screen.title) } },
+                label = { screen.title?.let { Text(text = it) } },
                 selected = currentDestination == screen.route,
                 onClick = {
                     navController.navigate(screen.route){

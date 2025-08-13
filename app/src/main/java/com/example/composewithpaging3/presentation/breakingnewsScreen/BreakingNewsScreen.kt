@@ -1,4 +1,4 @@
-package com.example.composewithpaging3.presentation.breakingnews
+package com.example.composewithpaging3.presentation.breakingnewsScreen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,14 +15,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.itemKey
+import com.example.composewithpaging3.domain.model.Article
 import com.example.composewithpaging3.presentation.viewmodel.BreakingNewsViewModel
 
 @Composable
 fun BreakingNewsScreen(
     modifier: Modifier = Modifier,
     viewModel: BreakingNewsViewModel = hiltViewModel(),
-    onArticleClick: (String) -> Unit,
+    onArticleClick: (Article) -> Unit,
 ) {
     val newsPagingData = viewModel.breakingNewsState.collectAsLazyPagingItems()
 
@@ -62,7 +62,7 @@ fun BreakingNewsScreen(
                             description = article.description,
                             publishedAt = article.publishedAt,
                             urlToImage = article.urlToImage,
-                            onClick = { onArticleClick(article.url) }
+                            onClick = { onArticleClick(article) }
                         )
                     }
                 }
