@@ -1,4 +1,4 @@
-package com.example.composewithpaging3.presentation.previewScreen
+package com.example.composewithpaging3.presentation.screen.previewScreen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -23,11 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import com.example.composewithpaging3.Screen
 import com.example.composewithpaging3.domain.model.Article
 
 @Composable
@@ -106,5 +110,24 @@ fun PreviewScreen(
             overflow = TextOverflow.Ellipsis,
             fontWeight = FontWeight.Normal
         )
+
+        Spacer(modifier = Modifier.weight(1f))
+        Button(
+            onClick = {
+                navController.navigate(Screen.WebViewScreen.createRoute(article.url))
+            },
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(bottom = 12.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray, contentColor = Color.White),
+            elevation = ButtonDefaults.elevatedButtonElevation(4.dp)
+        ) {
+            Text(
+                text = "Read full article on website",
+                textAlign = TextAlign.Center,
+                fontSize = 16.sp,
+            )
+        }
     }
 }

@@ -33,4 +33,13 @@ sealed class Screen(
             return "details_preview/$json"
         }
     }
+
+    data object WebViewScreen: Screen(
+        route = "webview_screen/{url}"
+    ) {
+        fun createRoute(url: String): String {
+            val encodeUrl = Uri.encode(url)
+            return "webview_screen/$encodeUrl"
+        }
+    }
 }

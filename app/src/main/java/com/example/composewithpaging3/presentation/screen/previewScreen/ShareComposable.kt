@@ -1,4 +1,4 @@
-package com.example.composewithpaging3.presentation.previewScreen
+package com.example.composewithpaging3.presentation.screen.previewScreen
 
 import android.content.Context
 import android.content.Intent
@@ -30,7 +30,7 @@ fun shareNews(
     url: String
 ) {
     val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
+        Intent.setType = "text/plain"
         putExtra(Intent.EXTRA_TEXT, url)
     }
 

@@ -1,4 +1,4 @@
-package com.example.composewithpaging3.presentation.breakingnewsScreen
+package com.example.composewithpaging3.presentation.screen.breakingnewsScreen
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
