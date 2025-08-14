@@ -46,7 +46,11 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
 
             composable(route = Screen.SearchNewsScreen.route) {
-                SearchScreen(navController = navController)
+                SearchScreen(
+                    navController = navController,
+                    onArticleClick = {article ->
+                    navController.navigate(Screen.DetailsPreviewScreen.createRoute(article))
+                })
             }
 
             composable(

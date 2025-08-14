@@ -16,6 +16,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,6 +42,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.example.composewithpaging3.R
+import com.example.composewithpaging3.domain.model.Article
 import com.example.composewithpaging3.presentation.screen.breakingnewsScreen.NewsCard
 import com.example.composewithpaging3.presentation.viewmodel.AllNewsViewModel
 import com.example.composewithpaging3.ui.theme.ComposeWIthPaging3Theme
@@ -47,6 +51,7 @@ import com.example.composewithpaging3.ui.theme.ComposeWIthPaging3Theme
 fun SearchScreen(
     modifier: Modifier = Modifier,
     navController: NavController,
+    onArticleClick: (Article) -> Unit,
     viewModel: AllNewsViewModel = hiltViewModel()
 ) {
 
@@ -120,11 +125,19 @@ fun SearchScreen(
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.search_image),
-                            contentDescription = null,
-                            modifier = modifier.size(150.dp)
-                        )
+                        Card(
+                            modifier = modifier
+                                .size(150.dp),
+                            shape = RoundedCornerShape(20.dp),
+                            elevation = CardDefaults.cardElevation(4.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.search_image),
+                                contentDescription = null,
+                                modifier = modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        }
                         Spacer(modifier = modifier.height(6.dp))
                         Text(text = "Enter a search news", color = Color.White)
                     }
@@ -160,7 +173,7 @@ fun SearchScreen(
                                 description = it.description,
                                 publishedAt = it.publishedAt,
                                 urlToImage = it.urlToImage,
-                                onClick = {  }
+                                onClick = { onArticleClick(article) }
                             )
                         }
                     }
