@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -55,7 +56,8 @@ fun PreviewScreen(
                 Icon(
                     imageVector = Icons.Default.ArrowBack,
                     tint = Color.White,
-                    contentDescription = "back"
+                    contentDescription = "back",
+                    modifier = modifier.size(24.dp)
                 )
             }
 

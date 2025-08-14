@@ -11,6 +11,13 @@ class BreakingNewsPagingSource(
     private val api: NewsApiService
 ): PagingSource<Int, Article>() {
 
+    override fun getRefreshKey(state: PagingState<Int, Article>): Int? {
+        return state.anchorPosition?.let { position ->
+            state.closestPageToPosition(position)?.prevKey?.plus(1) ?:
+            state.closestPageToPosition(position)?.nextKey?.minus(1)
+        }
+    }
+
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, Article> {
         val page = params.key ?: 1
 
@@ -26,13 +33,6 @@ class BreakingNewsPagingSource(
         } catch (e: Exception) {
             Log.e("PagingSource", "Error loading page $page", e)
             LoadResult.Error(e)
-        }
-    }
-
-    override fun getRefreshKey(state: PagingState<Int, Article>): Int? {
-        return state.anchorPosition?.let { position ->
-            state.closestPageToPosition(position)?.prevKey?.plus(1) ?:
-            state.closestPageToPosition(position)?.nextKey?.minus(1)
         }
     }
 }

@@ -14,6 +14,7 @@ import androidx.navigation.navArgument
 import com.example.composewithpaging3.domain.model.Article
 import com.example.composewithpaging3.presentation.screen.breakingnewsScreen.BreakingNewsScreen
 import com.example.composewithpaging3.presentation.screen.previewScreen.PreviewScreen
+import com.example.composewithpaging3.presentation.screen.searchScreen.SearchScreen
 import com.example.composewithpaging3.presentation.screen.webviewScreen.WebViewScreen
 import com.google.gson.Gson
 
@@ -45,7 +46,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
 
             composable(route = Screen.SearchNewsScreen.route) {
-
+                SearchScreen(navController = navController)
             }
 
             composable(

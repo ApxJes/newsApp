@@ -15,4 +15,12 @@ interface NewsApiService {
         @Query("country") country: String = "us",
         @Query("category") category: String = "business"
     ): NewsDto
+
+    @GET("v2/everything")
+    suspend fun getAllNews(
+        @Query("page") page: Int,
+        @Query("pageSize") pageSize: Int,
+        @Query("q") query: String,
+        @Query("apiKey") apiKey: String = API_KEY
+    ): NewsDto
 }

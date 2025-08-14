@@ -30,7 +30,7 @@ fun shareNews(
     url: String
 ) {
     val intent = Intent(Intent.ACTION_SEND).apply {
-        Intent.setType = "text/plain"
+        type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, url)
     }
 

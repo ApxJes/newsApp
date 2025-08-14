@@ -6,4 +6,6 @@ import com.example.composewithpaging3.domain.model.Article
 interface NewsRepository {
 
     fun getBreakingNews(): Pager<Int, Article>
+
+    fun getAllNews(query: String): Pager<Int, Article>
 }
